@@ -1,5 +1,6 @@
 Installation
 
+```shell
     "repositories": [
     {
         "type": "path",
@@ -7,9 +8,11 @@ Installation
         "options": { "symlink": true }
     }
     ]
-
+```
+###Composer installation
+```shell
 composer update phpthinky/camera-focus
-
+```
 
 Sample laravel react integration
 
