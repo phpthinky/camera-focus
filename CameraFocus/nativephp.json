@@ -1,0 +1,58 @@
+{
+    "namespace": "CameraFocus",
+
+    "bridge_functions": [
+        {
+            "name": "Camera.GetPhoto",
+            "android": "com.nativephp.camera.CameraFunctions.GetPhoto",
+            "ios": "CameraFunctions.GetPhoto",
+            "description": "Request Android/iOS camera permission so the NativePHP WebView can call getUserMedia. Fires Camera.PermissionGranted when the OS grants access. The actual camera UI (live feed + CSS overlay) runs entirely inside the WebView — no CameraX activity is launched.",
+            "parameters": {
+                "id": "optional string — ID to track this capture session",
+                "regionShape": "optional string — CSS overlay shape hint passed back in PermissionGranted: \"circle\" (default) or \"box\"",
+                "regionSize": "optional number — CSS overlay size hint as % of vmin (default: 60)"
+            }
+        },
+        {
+            "name": "Camera.PickMedia",
+            "android": "com.nativephp.camera.GalleryFunctions.PickMedia",
+            "ios": "CameraFunctions.PickMedia",
+            "description": "Pick media from the device gallery",
+            "parameters": {
+                "mediaType": "optional string — image, video, or all (default: all)",
+                "multiple": "optional boolean — allow multiple selection (default: false)",
+                "maxItems": "optional int — maximum items when multiple=true (default: 10)",
+                "id": "optional string — ID to track this operation",
+                "event": "optional string — custom event class to fire",
+                "includeBase64": "optional boolean — include base64-encoded data for each file in the event payload (default: false)",
+                "quality": "optional number — JPEG compression quality 1–100 applied to images before base64 encoding (default: 90)",
+                "width": "optional number — maximum output width in pixels (never upscaled)",
+                "height": "optional number — maximum output height in pixels (never upscaled)"
+            }
+        }
+    ],
+
+    "android": {
+        "min_version": 26,
+        "permissions": [
+            "android.permission.CAMERA",
+            "android.permission.READ_EXTERNAL_STORAGE",            
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_CAMERA"
+        ]
+    },
+
+    "ios": {
+        "min_version": "18.2",
+        "info_plist": {
+            "NSCameraUsageDescription": "Required to capture soil sample colour inside the app.",
+            "NSPhotoLibraryUsageDescription": "Required to pick media from the photo library."
+        }
+    },
+
+    "events": [
+        "Native\\Mobile\\Events\\Camera\\PermissionGranted",
+        "Native\\Mobile\\Events\\Camera\\PermissionDenied",
+        "Native\\Mobile\\Events\\Gallery\\MediaSelected"
+    ]
+}

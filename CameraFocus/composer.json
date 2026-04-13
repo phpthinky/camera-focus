@@ -1,0 +1,32 @@
+{
+    "name": "phpthinky/camera-focus",
+    "description": "CameraFocus plugin for NativePHP — WebView-based camera with CSS overlay for soil colour extraction",
+    "type": "nativephp-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "phpthinky",
+            "email": "info@democodes.online"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "nativephp/mobile": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Native\\Mobile\\Providers\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Native\\Mobile\\Providers\\CameraServiceProvider"
+            ]
+        },
+        "nativephp": {
+            "namespace": "CameraFocus",
+            "manifest": "nativephp.json"
+        }
+    }
+}
