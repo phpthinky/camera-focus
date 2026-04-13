@@ -15,7 +15,7 @@ composer update phpthinky/camera-focus
 ```
 
 Sample laravel react integration
-
+```shell
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { BridgeCall, On, Off } from '#nativephp';
 
@@ -500,3 +500,4 @@ function RedoIcon() {
         </svg>
     );
 }
+```
